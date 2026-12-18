@@ -2,7 +2,7 @@
 <ExtensionInfo
     xmlns:android="http://schemas.android.com/apk/res/android"
     id="stamina"
-    name="@string/app_name"
+    displayName="@string/app_name"
     description="@string/ext_description"
     icon="@drawable/ic_stamina"
     scansDevices="false">
