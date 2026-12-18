@@ -48,7 +48,10 @@ class StaminaEngine(
         _state.value = model.snapshot()
     }
 
+    @Synchronized
     fun start() {
+        // connect() puede avisar varias veces (reconexiones): no duplicar consumidores ni el tick.
+        if (tickJob != null) return
         settings.register(prefsListener)
 
         consumerIds += karoo.addConsumer { ride: RideState ->
@@ -94,10 +97,12 @@ class StaminaEngine(
         }
     }
 
+    @Synchronized
     fun stop() {
         settings.unregister(prefsListener)
         consumerIds.forEach { karoo.removeConsumer(it) }
         consumerIds.clear()
         tickJob?.cancel()
+        tickJob = null
     }
 }
