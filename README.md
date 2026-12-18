@@ -37,7 +37,9 @@ La app Companion de Hammerhead no acepta la URL de un artefacto de Actions (exig
 
 El repositorio debe ser **público** para que la URL funcione sin iniciar sesión. Si es privado, descarga el APK desde la Release al móvil y compártelo como archivo.
 
-Cada build se firma con una clave de depuración distinta. Si ya hay una versión instalada y la nueva da conflicto, desinstala la anterior antes.
+Desde la v0.3 todas las versiones se firman con la misma clave (`app/stamina.keystore`), así que se instalan unas encima de otras. Las v0.1 y v0.2 se firmaron con claves distintas y aleatorias: si tienes instalada una de ellas, desinstálala una vez en el Karoo (Ajustes → Apps → Stamina) antes de instalar la v0.3. Si no, la app Companion responde "No se ha podido procesar el contenido compartido".
+
+La clave está en el repositorio a propósito, con contraseña `android`, como la de depuración estándar de Android. No protege nada: solo sirve para que las firmas coincidan.
 
 ## Ajustes
 
