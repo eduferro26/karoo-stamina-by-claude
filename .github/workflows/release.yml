@@ -48,6 +48,6 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title "Karoo Stamina $TAG" \
-              --notes "APK de depuración. Instalación: compartir el enlace del APK con la app Companion de Hammerhead."
+              --notes "Instalación: compartir el enlace del APK con la app Companion de Hammerhead. Desde la v0.3 la firma es fija; si tienes la v0.1 o la v0.2, desinstálala antes una sola vez."
           fi
           gh release upload "$TAG" karoo-stamina.apk --clobber

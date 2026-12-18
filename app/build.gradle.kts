@@ -11,8 +11,22 @@ android {
         applicationId = "com.example.stamina"
         minSdk = 23
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
+    }
+    // Clave fija guardada en el repo: así todas las versiones llevan la misma firma y se
+    // pueden instalar unas encima de otras desde la app Companion. Sin ella, cada build de
+    // GitHub Actions generaba una clave de depuración nueva y el Karoo rechazaba la actualización.
+    signingConfigs {
+        create("stamina") {
+            storeFile = file("stamina.keystore")
+            storePassword = "android"
+            keyAlias = "stamina"
+            keyPassword = "android"
+        }
+    }
+    buildTypes {
+        getByName("debug") { signingConfig = signingConfigs.getByName("stamina") }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

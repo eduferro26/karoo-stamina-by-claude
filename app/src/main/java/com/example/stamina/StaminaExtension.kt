@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 
-class StaminaExtension : KarooExtension("stamina", "0.2") {
+class StaminaExtension : KarooExtension("stamina", "0.3") {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private lateinit var karoo: KarooSystemService
